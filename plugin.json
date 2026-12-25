@@ -1,0 +1,21 @@
+{
+  "name": "dev-secrets-vault",
+  "displayName": "Dev Secrets Vault",
+  "version": "0.1.0",
+  "description": "Zero-exposure encrypted secrets vault (AES-256-GCM) with per-workspace isolation and an MCP API proxy so AI agents can call dev APIs without ever seeing raw tokens.",
+  "author": {
+    "name": "SoftPax / BStart Open Source",
+    "url": "https://github.com/bstart-org"
+  },
+  "homepage": "https://github.com/bstart-org/dev-secrets-vault",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bstart-org/dev-secrets-vault"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "List the dev APIs and env keys configured for this workspace",
+    "Call the configured staging API using dev-secrets-vault without exposing tokens",
+    "Run the local test suite with workspace secrets injected in memory"
+  ]
+}

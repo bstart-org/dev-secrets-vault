@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "dev-secrets-vault-mcp": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--with",
+        "cryptography",
+        "python3",
+        "-m",
+        "dev_secrets_vault.mcp_server"
+      ],
+      "env": {
+        "PYTHONPATH": "${pluginDir}/src",
+        "DEV_VAULT_PATH": "${DEV_VAULT_PATH:-~/.dev-secrets-vault/vault.enc}"
+      }
+    }
+  }
+}
