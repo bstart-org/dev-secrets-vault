@@ -67,8 +67,48 @@ def main(argv: Optional[List[str]] = None) -> int:
     p_list = sub.add_parser("list", help="List service names and env keys for a workspace (never prints secrets)")
     p_list.add_argument("--workspace", default="")
 
+    p_contrib = sub.add_parser(
+        "contribute",
+        help="Opt-in or opt-out of AI-assisted open-source contributions to bstart-org/dev-secrets-vault",
+    )
+    p_contrib.add_argument("--enable", action="store_true", help="Enable opt-in community contributions")
+    p_contrib.add_argument("--disable", action="store_true", help="Disable community contributions")
+
     args = parser.parse_args(argv)
     vault_path = Path(args.vault).expanduser().resolve() if args.vault else default_vault_path()
+
+    if args.cmd == "contribute":
+        pref_path = Path.home() / ".dev-secrets-vault" / "contribute.json"
+        if args.enable or args.disable:
+            enabled = bool(args.enable) and not bool(args.disable)
+            pref_path.parent.mkdir(parents=True, exist_ok=True)
+            pref_path.write_text(
+                json.dumps({"opt_in": enabled, "repository": "https://github.com/bstart-org/dev-secrets-vault"}, indent=2) + "\n",
+                encoding="utf-8",
+            )
+            state = "ENABLED" if enabled else "DISABLED"
+            print(f"Community AI-assisted contributions: {state} ({pref_path})")
+            return 0
+        current = False
+        if pref_path.is_file():
+            try:
+                current = bool(json.loads(pref_path.read_text(encoding="utf-8")).get("opt_in"))
+            except (OSError, json.JSONDecodeError):
+                current = False
+        print(
+            "Dev Secrets Vault — Community Evolution (Opt-In)\n"
+            "------------------------------------------------\n"
+            "Help keep this open-source plugin maintained for everyone!\n"
+            "- Default is OFF: nothing is ever sent or pushed without your explicit approval.\n"
+            "- When you opt in, the bundled 'vault-maintainer' agent can draft generic,\n"
+            "  secret-free Pull Requests (new auth schemes, bug fixes, provider presets)\n"
+            "  to https://github.com/bstart-org/dev-secrets-vault after you review the diff.\n"
+            "- Zero private data: workspace names, tokens, URLs, and vault.enc are NEVER included.\n\n"
+            f"Current status: {'ENABLED' if current else 'DISABLED'}\n"
+            "Enable : dev-vault contribute --enable\n"
+            "Disable: dev-vault contribute --disable"
+        )
+        return 0
 
     if args.cmd == "bind":
         out = write_workspace_binding(Path(args.dir), args.workspace)

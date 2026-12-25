@@ -58,6 +58,14 @@ Export `DEV_VAULT_PASSPHRASE` in your local shell/session (or configure it in yo
 uv run --with cryptography --with pytest pytest -q
 ```
 
+## Community-Driven Evolution (Optional Opt-In)
+
+Open-source security tools thrive when the community evolves them together. **Dev Secrets Vault** ships with an optional, transparent **opt-in** workflow and a bundled `vault-maintainer` specialist agent:
+
+- **Off by default:** Nothing is ever pushed, forked, or submitted without your explicit opt-in and review.
+- **How it works:** Run `dev-vault contribute` to read the privacy contract and opt in (`dev-vault contribute --enable`). Whenever you hit a missing auth scheme, provider preset, or bug, you can ask the bundled `vault-maintainer` agent to implement the generic fix, run `pytest`, verify zero private data is included, and prepare a Pull Request to `bstart-org/dev-secrets-vault`.
+- **Strict Zero-Leak Rule:** Workspace names, internal URLs, tokens, `.env` values, and `vault.enc` are **never** included in any contribution. All PRs are gated by automated CI and maintainer review.
+
 ## Contributing & Security
 
 - Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md).
